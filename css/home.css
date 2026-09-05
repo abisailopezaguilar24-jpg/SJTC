@@ -1,0 +1,16 @@
+/* ===== HOME.CSS - solo la ventana de Inicio ===== */
+#page-home{ padding: 0; }
+.home-bg{
+  height: calc(100vh - 96px);
+  background-image: url("../assets/img/fondo.jpg");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.home-center-logo{
+  width: min(45vw, 620px);
+  opacity: .95;
+  filter: drop-shadow(0 10px 30px rgba(0,0,0,.5));
+}

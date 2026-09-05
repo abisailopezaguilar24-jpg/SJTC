@@ -1,0 +1,44 @@
+/* ===== NUEVA.CSS - solo la ventana de Nueva Letra ===== */
+#page-nueva{
+  display: flex; align-items: center; justify-content: center;
+}
+.upload-box{
+  background: #3a3a3a;
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  width: min(700px, 92vw);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+}
+
+.dropzone{
+  width: 100%;
+  min-height: 220px;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  display: flex; align-items: center; justify-content: center;
+  color: #9a9a9a;
+  font-weight: 700;
+  font-size: 1.3rem;
+  transition: background .2s ease, transform .2s ease;
+  border: 3px dashed transparent;
+}
+.dropzone.dragover{
+  background: #eef3ff;
+  border-color: #6b83a8;
+  transform: scale(1.01);
+}
+
+.modal-body{ display: flex; gap: 28px; width: 100%; align-items: flex-start; flex-wrap: wrap; }
+.modal-preview{
+  flex: 1 1 300px;
+  background: var(--white);
+  border-radius: 14px;
+  min-height: 220px;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.modal-preview canvas{ width: 100%; height: auto; }
+.modal-right{ flex: 1 1 260px; display: flex; flex-direction: column; align-items: center; gap: 10px; }

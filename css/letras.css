@@ -1,0 +1,28 @@
+/* ===== LETRAS.CSS - solo la ventana de Letras ===== */
+.letras-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 48px;
+  max-width: 1300px;
+  margin: 40px auto 0;
+}
+@media (max-width: 900px){ .letras-grid{ grid-template-columns: repeat(2, 1fr);} }
+@media (max-width: 560px){ .letras-grid{ grid-template-columns: 1fr;} }
+
+.song-card{ cursor: pointer; text-align: center; }
+.song-card .thumb-box{
+  width: 100%;
+  aspect-ratio: 4/3;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.song-card:hover .thumb-box{
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 14px 30px rgba(0,0,0,.45);
+}
+.song-card h3{
+  margin-top: 14px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  transition: color .15s ease;
+}
+.song-card:hover h3{ color: #9fc0ff; }

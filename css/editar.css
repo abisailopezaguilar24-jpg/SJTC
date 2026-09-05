@@ -1,0 +1,43 @@
+/* ===== EDITAR.CSS - solo la ventana de Editar / Dar de baja ===== */
+.page-editar{ background: linear-gradient(180deg, rgba(178,59,59,.08), transparent 240px); }
+.editar-banner{
+  max-width: 900px; margin: 0 auto 24px;
+  background: var(--danger-light);
+  border: 1px solid var(--danger);
+  color: #ffbdbd;
+  padding: 14px 22px;
+  border-radius: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+.editar-search{
+  max-width: 900px; margin: 0 auto 30px;
+  display: flex; align-items: center; gap: 12px;
+  background: var(--white);
+  border-radius: var(--radius-pill);
+  padding: 14px 24px;
+}
+.editar-search input{
+  flex: 1; border: none; outline: none; font-size: 1.1rem; color: #333; background: transparent;
+}
+
+.editar-list{ max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.editar-item{
+  display: flex; align-items: center; gap: 18px;
+  background: #2b2020;
+  border: 1px solid rgba(178,59,59,.4);
+  border-radius: 14px;
+  padding: 12px 18px;
+  transition: background .15s ease, border-color .15s ease;
+}
+.editar-item:hover{ background: #3a2626; border-color: var(--danger); }
+.editar-item .thumb-box{ width: 70px; height: 52px; flex: 0 0 auto; }
+.editar-item .name{ flex: 1; font-weight: 700; font-size: 1.1rem; }
+.editar-item button{
+  padding: 8px 18px; border-radius: var(--radius-pill); font-weight: 700;
+  transition: transform .15s ease, background .15s ease;
+}
+.editar-item .btn-rename{ background: #4a6a9a; color: white; }
+.editar-item .btn-rename:hover{ background: #5c7fb4; transform: translateY(-2px); }
+.editar-item .btn-delete{ background: var(--danger); color: white; }
+.editar-item .btn-delete:hover{ background: #d14a4a; transform: translateY(-2px); }
