@@ -1,0 +1,106 @@
+/* =====================================================================
+   AUTH.CSS — acceso de administrador (archivo NUEVO)
+   Se carga en TODAS las páginas, después de common.css y mobile.css.
+   Por defecto (visitante) esconde "Nueva Letra" y "Editar" del menú.
+   Cuando auth.js detecta tu sesión, pone la clase "auth-ok" en <body>
+   y entonces esos botones aparecen.
+   ===================================================================== */
+
+/* ---- Menú: opciones solo para el administrador ---- */
+a.nav-item[href="nueva.html"],
+a.nav-item[href="editar.html"]{ display: none; }
+
+body.auth-ok a.nav-item[href="nueva.html"],
+body.auth-ok a.nav-item[href="editar.html"]{ display: block; }
+
+/* ---- Páginas protegidas (Nueva Letra / Editar): ocultas hasta confirmar sesión ---- */
+body:has(#page-nueva):not(.auth-ok) main > .page,
+body:has(#page-editar):not(.auth-ok) main > .page{ display: none !important; }
+
+/* ---- Aviso "solo administrador" (lo crea auth.js en las páginas protegidas) ---- */
+.auth-gate{
+  display: none;
+  min-height: calc(100vh - 96px);
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+body.auth-ready:not(.auth-ok) .auth-gate{ display: flex; }
+
+.auth-gate-card{
+  background: #3a3a3a;
+  border-radius: var(--radius-lg);
+  padding: 36px 28px;
+  width: min(440px, 92vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+.auth-gate-card p{ font-size: 1.25rem; font-weight: 700; }
+.auth-gate-back{ color: #9fc0ff; font-weight: 600; text-decoration: none; }
+.auth-gate-back:hover{ text-decoration: underline; }
+
+/* ---- Ventana de inicio de sesión ---- */
+.auth-modal{ max-width: 440px; }
+.auth-title{ font-size: 1.25rem; }
+.auth-error{
+  min-height: 1.2em;
+  color: #ffd6d6;
+  font-weight: 600;
+  text-align: center;
+  font-size: .95rem;
+}
+.auth-submit[disabled]{ opacity: .6; cursor: wait; }
+
+/* ---- Menú: cierre de sesión + etiqueta de modo administrador ---- */
+.nav-logout{
+  width: 100%;
+  font-size: 1.05rem;
+  color: #cfcfcf;
+  margin-top: 10px;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+.nav-logout:hover{ background: rgba(255,255,255,.08); }
+
+body.auth-ok .sidebar-header::before{
+  content: "🔓 Modo administrador";
+  margin-right: auto;
+  font-weight: 700;
+  font-size: .95rem;
+  color: #ffe9a8;
+}
+
+/* ---- Logo: sin selección ni zoom por toques rápidos (para los 5 toques) ---- */
+.logo-wrap{
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.logo-img{ -webkit-user-drag: none; }
+
+/* ---- Aviso flotante ---- */
+.auth-toast{
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 20px);
+  background: #1f1f1f;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.18);
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  z-index: 400;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.auth-toast.show{ opacity: 1; transform: translate(-50%, 0); }
+
+/* ---- Celular ---- */
+@media (max-width: 820px), (max-height: 500px) and (pointer: coarse) {
+  .auth-gate{ min-height: calc(100vh - 64px); min-height: calc(100dvh - 64px); }
+}
